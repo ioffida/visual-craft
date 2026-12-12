@@ -56,17 +56,30 @@
 
 ## Запуск
 
-Из папки `mcp/visual-craft`: `npm start`. Остановка: `npm run stop`. Адрес: `http://127.0.0.1:3847/mcp`. На Windows `start-visual-craft-mcp.bat` и `stop-visual-craft-mcp.bat` вызывают те же команды.
+Visual Craft запускает сам Cursor. Не указывайте Cursor адрес `http://127.0.0.1:3847/mcp`. Клиент MCP в Cursor ходит через прокси. Если сам Cursor работает через VPN, этот запрос не доходит до локального адреса, и сервер показывает `fetch failed`, даже когда слушатель на порту уже поднят.
 
-Добавьте это внутрь `mcpServers` в `%USERPROFILE%\.cursor\mcp.json` (на macOS и Linux это `~/.cursor/mcp.json`):
+Один раз установите зависимости из папки `mcp/visual-craft`:
+
+```bash
+npm install
+```
+
+Добавьте это внутрь `mcpServers` в `%USERPROFILE%\.cursor\mcp.json` (на macOS и Linux это `~/.cursor/mcp.json`). Подставьте абсолютный путь к этому клону. На Windows укажите полный путь к `node.exe`. Cursor, запущенный из меню Пуск, часто не видит `node` в PATH.
 
 ```json
 "visual-craft": {
-  "url": "http://127.0.0.1:3847/mcp"
+  "command": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\path\\to\\visual-craft\\mcp\\visual-craft\\src\\index.js"
+  ]
 }
 ```
 
-В Cursor перечитайте список MCP. Проект уже должен быть на React и Tailwind.
+На macOS и Linux достаточно `"command": "node"`, если `node` есть в PATH.
+
+В Cursor перечитайте список MCP. Процесс запускает Cursor. Отдельно стартовать и останавливать нечего. Проект уже должен быть на React и Tailwind.
+
+`npm start` в `mcp/visual-craft` — отдельный HTTP-слушатель на `127.0.0.1:3847`. Пока Cursor на VPN, его не используйте.
 
 ## Источники
 

@@ -56,17 +56,30 @@ Repeat the pack path only if you have not run `install-visual-craft.bat` once on
 
 ## Run
 
-From `mcp/visual-craft`, run `npm start`. Stop with `npm run stop`. The listener is `http://127.0.0.1:3847/mcp`. On Windows, `start-visual-craft-mcp.bat` and `stop-visual-craft-mcp.bat` call those same commands.
+Cursor starts Visual Craft itself. Do not point Cursor at `http://127.0.0.1:3847/mcp`. Cursor's MCP client uses a proxy-aware fetch. When Cursor runs through a VPN, that fetch cannot reach loopback, and the server shows `fetch failed` even while a listener on that port is up.
 
-Add this inside `mcpServers` in `%USERPROFILE%\.cursor\mcp.json` (on macOS and Linux, `~/.cursor/mcp.json`):
+Install dependencies once, from `mcp/visual-craft`:
+
+```bash
+npm install
+```
+
+Add this inside `mcpServers` in `%USERPROFILE%\.cursor\mcp.json` (on macOS and Linux, `~/.cursor/mcp.json`). Replace the path with the absolute path of this clone. On Windows, use the full path to `node.exe`. Cursor started from the Start menu often does not see `node` on PATH.
 
 ```json
 "visual-craft": {
-  "url": "http://127.0.0.1:3847/mcp"
+  "command": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\path\\to\\visual-craft\\mcp\\visual-craft\\src\\index.js"
+  ]
 }
 ```
 
-Reload MCP servers in Cursor. The project must already use React and Tailwind.
+On macOS and Linux, `"command": "node"` is enough when `node` is on PATH.
+
+Reload MCP servers in Cursor. Cursor launches the process. There is nothing else to start, and nothing to stop. The project must already use React and Tailwind.
+
+`npm start` in `mcp/visual-craft` is a separate HTTP listener on `127.0.0.1:3847`. Leave it unused while Cursor is on a VPN.
 
 ## Sources
 

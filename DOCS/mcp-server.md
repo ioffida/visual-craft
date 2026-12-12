@@ -9,7 +9,7 @@ The catalog and the lane rules stay in this repository. The server reads `skills
 ```
 mcp/visual-craft/
   package.json          # private package, own dependencies
-  src/index.js          # tool registration; stdio entry used by tests
+  src/index.js          # tool registration; stdio entry Cursor launches
   src/http.js           # localhost listener on 127.0.0.1:3847
   src/stop.js           # stops the pid written by the HTTP listener
   src/catalog.js        # reads the shared catalog
@@ -20,13 +20,7 @@ mcp/visual-craft/
   test/stdio.test.js
 ```
 
-Start it from `mcp/visual-craft`:
-
-```bash
-npm start
-```
-
-That runs the HTTP listener at `http://127.0.0.1:3847/mcp`. Cursor connects to that URL. It does not launch the process. `npm run stop` ends it. The stdio entry in `src/index.js` stays for tests.
+Cursor launches `src/index.js` over stdio. See [Connect](#connect). `npm start` is a separate HTTP listener and is not how Cursor connects.
 
 ## Tools
 
@@ -45,24 +39,30 @@ Lane words match the tested skill. "Only the animation" and "только ани
 
 ## Run
 
-From `mcp/visual-craft`:
+Install dependencies once, from `mcp/visual-craft`:
 
-- `npm start` listens on `127.0.0.1:3847` and writes `visual-craft-mcp.pid`.
-- `npm run stop` stops that process.
+```bash
+npm install
+```
 
-On Windows, `start-visual-craft-mcp.bat` and `stop-visual-craft-mcp.bat` call those same commands. The listener stays up until stop runs. Cursor does not launch it.
+Cursor then starts the process from the user MCP config. There is no separate start or stop step.
+
+`npm start` listens on `127.0.0.1:3847` and writes `visual-craft-mcp.pid`. `npm run stop` stops that process. On Windows, `start-visual-craft-mcp.bat` and `stop-visual-craft-mcp.bat` call those same commands. Leave that listener unused while Cursor is on a VPN. Cursor's MCP client uses a proxy-aware fetch, and that fetch cannot reach loopback. The settings page then shows `fetch failed` even though `/health` answers `ok`.
 
 ## Connect
 
-Add this object inside `mcpServers` in `%USERPROFILE%\.cursor\mcp.json`. Do not put that file in a product repository. In Cursor: Settings, MCP, then reload.
+Add this object inside `mcpServers` in `%USERPROFILE%\.cursor\mcp.json`. Do not put that file in a product repository. Replace the path with the absolute path of this clone. On Windows, use the full path to `node.exe`, because Cursor started from the Start menu often does not see `node` on PATH. On macOS and Linux, `"command": "node"` is enough when `node` is on PATH.
 
 ```json
 "visual-craft": {
-  "url": "http://127.0.0.1:3847/mcp"
+  "command": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\path\\to\\visual-craft\\mcp\\visual-craft\\src\\index.js"
+  ]
 }
 ```
 
-The start script must be running before Cursor calls a tool. One entry applies to every project opened in Cursor.
+In Cursor: Settings, MCP, then reload. Cursor launches the process. One entry applies to every project opened in Cursor. Do not replace this with `"url": "http://127.0.0.1:3847/mcp"`.
 
 `scripts/connect.mjs` copies skills into `.agents/skills/`. Use this MCP entry when the project should stay free of those files.
 
