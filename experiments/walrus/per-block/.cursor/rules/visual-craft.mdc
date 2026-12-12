@@ -1,0 +1,16 @@
+---
+description: Ask Visual Craft for each section before writing it.
+alwaysApply: true
+---
+
+# Visual Craft
+
+Do not write a section until find-component or an apply-style record has named it.
+
+1. List the sections first.
+2. Call the catalog once per section.
+3. Install the command it names.
+4. Lay the section out only after that install.
+5. Delete a section you wrote that has no catalog id.
+
+The MCP server does not write files. Commands it returns run in this project.

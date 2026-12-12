@@ -38,7 +38,11 @@ A paid registry, someone else's logo, Icons8, and a bulk Lottie download stay a 
 
 ## How it works
 
-The running server says what to install. The pack says where it goes. The person's request wins over taste: a named background, a second animation, or a QR code is built. A license failure, someone else's logo, or a paid registry is still a refusal.
+The running server names a free catalog record. Cursor installs it. The server does not write project files.
+
+Before a block, ask the catalog with `find-component`. Call `check-license`, then install the command the catalog names. Do not draw a lookalike. After the visual edit, call `check-visual` before the reply. The person's request wins over taste: a named background, a second animation, or a QR code is built. A license failure, someone else's logo, or a paid registry is still a refusal.
+
+The catalog is the full free set from the sources below, 1062 records. A search that names a lane returns at most sixteen, spread across those sources. The loop is written in `DOCS/working-principle.md`.
 
 `examples/burger-life` is a trial landing kept in this repository. `examples/gate-pass` is a one-page tool with a background, a button animation, and a QR code. Neither file is the setup guide.
 
@@ -89,6 +93,10 @@ Only the free tier of each site is used.
 - [Magic UI](https://magicui.design), free components
 - [Aceternity UI](https://ui.aceternity.com), free components
 - [React Bits](https://reactbits.dev), free TypeScript and Tailwind entries
+- [Velora](https://velora.colorlib.com), free components
+- [Cult UI](https://www.cult-ui.com), free components
+- [Kibo UI](https://www.kibo-ui.com), free components
+- [Motion Primitives](https://motion-primitives.com), free components
 - [Luxe](https://www.luxeui.com)
 - [tweakcn](https://tweakcn.com), theme tokens
 - [Lucide](https://lucide.dev)

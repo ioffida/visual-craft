@@ -1,6 +1,6 @@
 // Same pro check as scripts/verify-catalog.mjs. Do not scan component source.
 const PRO_REFERENCE =
-  /magicui-pro|react-?bits-pro|@(?:[\w-]+-)?pro\b|(?:^|[/@._-])pro(?:[/@._-]|$)/i
+  /magicui-pro(?=$|[\s/@._-])|react-?bits-pro(?=$|[\s/@._-])|@(?:[\w-]+-)?pro\b|(?:^|[\s/@._-])pro(?=$|[\s/@._-])/i
 
 export function isProReference(value) {
   return PRO_REFERENCE.test(String(value ?? ""))
@@ -35,6 +35,30 @@ export function checkLicense(candidate, { lottieCount = 0, userMarkedFree = fals
   }
   if (/aceternity/i.test(text) && /\b(blocks?|templates?)\b/i.test(text)) {
     return refuse("Aceternity blocks and templates are refused. Free components only.")
+  }
+  if (/21st\.dev|api_key_21st|@21st\b/i.test(text)) {
+    return refuse("21st.dev is refused. Installs need a key, the free plan is capped, and licenses are mixed.")
+  }
+  if (/api_key=/i.test(text)) {
+    return refuse("Registry installs that require an API key are refused.")
+  }
+  if (/\bmantine\b|@mantine\//i.test(text)) {
+    return refuse("Mantine is refused. Visual Craft installs a shadcn registry record, not another component system.")
+  }
+  if (/@mui\/|material-ui/i.test(text)) {
+    return refuse("MUI is refused. Visual Craft installs a shadcn registry record, not another component system.")
+  }
+  if (/ai sdk agents/i.test(text) || /paid cult template/i.test(text)) {
+    return refuse("Paid Cult templates are refused. Free Cult UI components only.")
+  }
+  if (/@coss\/(button|input|select)\b|coss\.com\/origin\/r\/comp-/i.test(text)) {
+    return refuse("Coss and Origin primitives that replace button or input are refused.")
+  }
+  if (/overwrite (an )?existing (button|input|select)/i.test(text)) {
+    return refuse("Do not overwrite an existing button, input, or select.")
+  }
+  if (/iconlibrary/i.test(text) && /tabler/i.test(text)) {
+    return refuse("Tabler does not change iconLibrary. Import one missing icon and keep Lucide as the set.")
   }
   return {
     allowed: true,

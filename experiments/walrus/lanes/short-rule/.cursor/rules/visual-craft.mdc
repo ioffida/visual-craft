@@ -1,0 +1,18 @@
+---
+description: Ask the catalog before each block.
+alwaysApply: true
+---
+
+# Visual Craft
+
+The visual-craft server is connected.
+
+Before you add a block, call find-component.
+Call check-license before the install.
+Install the command the catalog names.
+Do not draw a lookalike yourself.
+Do not invent a second version of a block the catalog already has.
+After the visual edit, call check-visual before the reply.
+Do not wait for a separate request.
+The server does not write files.
+Commands it returns run in this project.

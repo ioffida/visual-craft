@@ -61,10 +61,27 @@ export async function planStyle(input, items) {
   }
 }
 
+const REGISTRIES_BY_LANE = {
+  style: [],
+  structure: ["shadcn", "@kibo-ui", "@cult-ui"],
+  motion: ["@velora", "@cult-ui", "@motion-primitives", "@react-bits", "@magicui", "@aceternity"],
+  icons: [],
+  illustration: ["@velora", "@cult-ui"],
+}
+
+export function registriesFor(lanes) {
+  const names = []
+  for (const lane of ["style", "structure", "motion", "icons", "illustration"]) {
+    if (lanes?.[lane] === "open") names.push(...REGISTRIES_BY_LANE[lane])
+  }
+  return [...new Set(names)]
+}
+
 function basePlan(lanes, stack) {
   return {
     writesFiles: false,
     lanes,
+    registries: registriesFor(lanes),
     stack,
     doNot: [
       "Do not copy this server or the visual-craft skill folder into the project.",
@@ -179,7 +196,8 @@ function choosePicks(request, input, lanes, items) {
     picks.push(record(items, themeId(input.tone, lanes)))
   }
   if (lanes.motion === "open" && lanes.motionMode === "viewport") {
-    picks.push(record(items, effectId(request)))
+    const effect = effectId(request)
+    if (effect) picks.push(record(items, effect))
   }
   if (
     lanes.structure === "open" &&
@@ -238,7 +256,7 @@ function effectId(request) {
   if (/aurora|сиян/i.test(request)) return "background-aurora"
   if (/headline|заголов/i.test(request)) return "hero-masked-heading"
   if (/фон|background/i.test(request)) return "background-beams"
-  return "hero-spotlight"
+  return null
 }
 
 function record(items, id) {

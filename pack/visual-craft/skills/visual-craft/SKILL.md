@@ -39,14 +39,16 @@ Explicit words win. "Only the animation" opens Motion and leaves Style and Struc
 
 ## Order
 
-1. List the open lanes in one sentence.
-2. For a named block, follow [blocks.md](blocks.md) and stop that lane there.
-3. For every other open lane, pick a record in [catalog.yaml](catalog.yaml) whose `role` matches. If none fits, `npx shadcn@latest search` the configured registries.
-4. Read [license-gate.md](license-gate.md) and refuse the record if it fails.
-5. Run the record's `install` command with the project's package runner (`npx`, `pnpm dlx`, or `bunx`). `procedure` records have no command: follow `when` and `limits`.
-6. Apply motion from [motion.md](motion.md) only when Motion is open.
-7. Style lane only: one `DESIGN.md`, plus one `theme` record when tokens should change. Do not copy logos.
-8. Offer `web-design-guidelines` and `review-animations` on the files that changed.
+This is the working loop. A taste skill does not run instead of it.
+
+1. Call `apply-style` with the user's words. A lane it closes stays closed.
+2. Before you add a block, call `find-component` and pass the open lane. A named block still starts with that lookup, then follows [blocks.md](blocks.md) for the fit. If none fits, `npx shadcn@latest search` only the registries that lane names.
+3. Read [license-gate.md](license-gate.md) and call `check-license`. Refuse the record if it fails.
+4. Run the record's `install` command with the project's package runner (`npx`, `pnpm dlx`, or `bunx`). `procedure` records have no command: follow `when` and `limits`.
+5. Do not draw a lookalike. Do not invent a second version of a block the catalog already has.
+6. After the visual edit, call `check-visual` before the reply. Do not wait for a separate request.
+
+The server does not write files. Commands it returns run in this project. Apply motion from [motion.md](motion.md) only when Motion is open. Style lane only: one `DESIGN.md`, plus one `theme` record when tokens should change. Do not copy logos.
 
 ## Report
 

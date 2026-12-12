@@ -23,7 +23,7 @@ Project skills for Cursor, under `.agents/skills/`:
 - `review-animations`
 - `visual-craft` (from `skills/visual-craft` in this repository)
 
-It also writes `.cursor/rules/visual-craft.mdc`. That rule tells Cursor, in this product, to call the visual-craft MCP tools and to follow the skills listed above.
+It also writes `.cursor/rules/visual-craft.mdc`. That rule is the working loop: before a block, call `find-component`; call `check-license` before the install; install the command the catalog names; do not draw a lookalike; call `check-visual` before the reply. The basis is [working-principle.md](working-principle.md).
 
 Remote skills use `npx skills add <repo> --skill <name> -a cursor -y`. The local skill is added from its directory. If that command fails, the script copies `skills/visual-craft` to `.agents/skills/visual-craft`.
 
@@ -32,9 +32,13 @@ When `components.json` exists, these registry URLs are added without removing ot
 - `@aceternity` → `https://ui.aceternity.com/registry/{name}.json`
 - `@react-bits` → `https://reactbits.dev/r/{name}.json`
 - `@magicui` → `https://magicui.design/r/{name}.json`
+- `@velora` → `https://velora.colorlib.com/r/{name}.json`
+- `@cult-ui` → `https://www.cult-ui.com/r/{name}.json`
+- `@kibo-ui` → `https://www.kibo-ui.com/r/{name}.json`
+- `@motion-primitives` → `https://motion-primitives.com/c/{name}.json`
 
 If `components.json` is missing, the script prints `npx shadcn@latest init` and leaves the product uninitialized.
 
 ## Undo
 
-Delete `.agents/skills/` and `.cursor/rules/visual-craft.mdc` in the product, and remove the three registry keys from `components.json` if you added them only for this bundle. That does not remove components already installed into `src/`.
+Delete `.agents/skills/` and `.cursor/rules/visual-craft.mdc` in the product, and remove the registry keys listed above from `components.json` if you added them only for this bundle. That does not remove components already installed into `src/`.

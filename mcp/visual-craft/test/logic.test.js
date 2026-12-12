@@ -18,7 +18,7 @@ test("a selling page opens style, structure, and one viewport effect", async () 
   assert.equal(plan.lanes.illustration, "closed")
   assert.equal(plan.writesFiles, false)
   assert.ok(plan.picks.some((pick) => pick.id === "theme-modern-minimal"))
-  assert.ok(plan.picks.some((pick) => pick.id === "hero-spotlight"))
+  assert.equal(plan.picks.some((pick) => pick.id === "hero-spotlight"), false)
   assert.ok(plan.picks.some((pick) => pick.id === "nav-floating"))
   assert.ok(plan.picks.some((pick) => pick.id === "pricing-cards"))
   assert.ok(plan.picks.some((pick) => pick.id === "faq-accordion"))
@@ -69,7 +69,7 @@ test("a pro install and a bulk lottie download are refused", () => {
   assert.equal(checkLicense("icons8 flutter").allowed, false)
 })
 
-test("a one-page tool redesign still gets one first-screen effect", async () => {
+test("an unnamed redesign does not hardcode a first-screen effect", async () => {
   const items = await loadCatalog()
   const plan = await planStyle(
     { request: "переделай дизайн одностраничного инструмента", hasTheme: true },
@@ -77,7 +77,11 @@ test("a one-page tool redesign still gets one first-screen effect", async () => 
   )
   assert.equal(plan.lanes.style, "open")
   assert.equal(plan.lanes.motionMode, "viewport")
-  assert.ok(plan.picks.some((pick) => pick.role === "hero" || pick.role === "background" || pick.role === "text"))
+  assert.equal(plan.picks.some((pick) => pick.id === "hero-spotlight"), false)
+  assert.equal(
+    plan.picks.some((pick) => pick.role === "hero" || pick.role === "background" || pick.role === "text"),
+    false,
+  )
 })
 
 test("a requested background is a background record, including on a shop site", async () => {

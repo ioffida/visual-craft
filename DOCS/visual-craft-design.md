@@ -2,7 +2,7 @@
 
 Date: 2026-10-16
 
-Status: design for review. This document does not add a skill, a catalog file, or assets. Implementation starts after this design is accepted.
+Status: earlier design. The working basis is [working-principle.md](working-principle.md). The catalog is the full free set, and the always-applied rule is the short catalog loop. The sections below record the first design, including a short catalog that is no longer the basis.
 
 Related audits: [source-audit.md](source-audit.md), [skill-shortlist.md](skill-shortlist.md).
 

@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url"
 import { McpServer } from "@modelcontextprotocol/server"
 import { serveStdio } from "@modelcontextprotocol/server/stdio"
 import * as z from "zod/v4"
-import { loadCatalog, publicRecord, searchCatalog } from "./catalog.js"
+import { capMatches, loadCatalog, publicRecord, searchCatalog } from "./catalog.js"
 import { checkVisual } from "./check.js"
 import { checkLicense } from "./license.js"
 import { planStyle } from "./plan.js"
@@ -90,8 +90,9 @@ export function createServer() {
     {
       title: "Найти компонент",
       description:
-        "Найти компонент. Call this to see where a free hero, auth block, button, theme, or other catalog role comes from. Returns install commands and limits. Does not install or write files.",
+        "Найти компонент. Call this once per open lane. Pass lane so a closed lane is not searched. Returns at most sixteen records when lane is set, spread across sources. Does not install or write files.",
       inputSchema: z.object({
+        lane: z.enum(["style", "structure", "motion", "icons", "illustration"]).optional(),
         role: z
           .enum([
             "auth",
@@ -105,15 +106,24 @@ export function createServer() {
             "icon",
             "theme",
             "lottie",
+            "nav",
+            "faq",
+            "pricing",
+            "footer",
+            "cursor",
+            "mockup",
+            "form",
+            "data",
+            "block",
           ])
           .optional(),
         query: z.string().optional(),
       }),
       annotations: readOnly,
     },
-    async ({ role, query }) => {
+    async ({ role, lane, query }) => {
       const items = await loadCatalog()
-      const matches = searchCatalog(items, { role, query }).map(publicRecord)
+      const matches = capMatches(searchCatalog(items, { role, lane, query }).map(publicRecord), { lane })
       return reply({ writesFiles: false, matches })
     },
   )
@@ -123,7 +133,7 @@ export function createServer() {
     {
       title: "Проверить лицензию",
       description:
-        "Проверить лицензию. Call this before every install or download. Refuses Pro registries, Icons8, Refero, unpaid Hover, Aceternity blocks and templates, premium Lottie, and bulk downloads. Does not download anything.",
+        "Проверить лицензию. Call this before every install or download. Refuses Pro registries, 21st, Mantine, MUI, Icons8, Refero, unpaid Hover, Aceternity blocks and templates, paid Cult templates, Coss primitives that replace button or input, premium Lottie, and bulk downloads. Does not download anything.",
       inputSchema: z.object({
         candidate: z.string().describe("Catalog id, install command, URL, or the user's download request."),
         lottie_count: z.number().int().nonnegative().optional(),

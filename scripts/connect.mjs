@@ -18,6 +18,10 @@ const registries = {
   "@aceternity": "https://ui.aceternity.com/registry/{name}.json",
   "@react-bits": "https://reactbits.dev/r/{name}.json",
   "@magicui": "https://magicui.design/r/{name}.json",
+  "@velora": "https://velora.colorlib.com/r/{name}.json",
+  "@cult-ui": "https://www.cult-ui.com/r/{name}.json",
+  "@kibo-ui": "https://www.kibo-ui.com/r/{name}.json",
+  "@motion-primitives": "https://motion-primitives.com/c/{name}.json",
 }
 
 function run(args, cwd) {
